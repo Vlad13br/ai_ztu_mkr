@@ -1,0 +1,10 @@
+.env
+*.db
+.venv/
+__pycache__/
+.pytest_cache/
+.superpowers/
+logs/
+data/
+eval/snapshot.db
+eval/results/

@@ -1,0 +1,14 @@
+# У репозиторій ідуть лише README.md і mkr1/
+/*
+!/README.md
+!/.gitignore
+!/mkr1/
+
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+*.mmbackup
+Zone.Identifier
+*:Zone.Identifier
