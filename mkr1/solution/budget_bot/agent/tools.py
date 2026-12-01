@@ -165,6 +165,8 @@ class ToolBox:
             result = {"список": result}
         result = _scrub(result)
         _numbers(result, self.numbers)
+        # період, який запитала модель («last_30d» → «за 30 днів»), — теж факт; числові аргументи не беремо
+        _numbers([v for v in args.values() if isinstance(v, str)], self.numbers)
         return result
 
     async def _t_spend_summary(self, a: dict) -> dict:

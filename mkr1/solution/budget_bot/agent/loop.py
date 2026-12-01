@@ -76,7 +76,8 @@ async def run_agent(ai, system: str, task: str, user_text: str, box: ToolBox, de
     except TimeoutError:
         run.error = "ai:timeout"
         return run
-    text = ((final or {}).get("content") or "").strip()
+    # Telegram у HTML-режимі показав би markdown-зірочки як є (деякі моделі виділяють **так**)
+    text = ((final or {}).get("content") or "").replace("**", "").strip()
     if (final or {}).get("tool_calls"):
         run.error, run.rejected = "steps", text or None
         return run

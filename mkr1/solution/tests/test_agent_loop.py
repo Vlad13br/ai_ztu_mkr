@@ -130,3 +130,11 @@ async def test_default_first_choice_is_auto(session_factory, monkeypatch):
     ai = ScriptedAI([final("Готово.")])
     await run_agent(ai, SYSTEM, "ask", "x", box, deadline=30)
     assert ai.calls[0]["tool_choice"] == "auto"
+
+
+async def test_markdown_bold_is_stripped(session_factory, monkeypatch):
+    _, box = await _box(session_factory, monkeypatch)
+    ai = ScriptedAI([tool_call("spend_summary", {"period": "last_30d", "category": "Продукти"}),
+                     final("Найбільше — **Продукти**: 500 грн за 30 днів.")])
+    run = await run_agent(ai, SYSTEM, "ask", "на що найбільше?", box, deadline=30)
+    assert run.text == "Найбільше — Продукти: 500 грн за 30 днів."

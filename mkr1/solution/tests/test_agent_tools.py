@@ -22,6 +22,13 @@ async def test_numbers_collected_for_guard(session_factory, monkeypatch):
     box = ToolBox(await make_ctx(session_factory, monkeypatch), 1, NOW)
     r = await box.call("spend_summary", '{"period": "last_30d", "category": "Продукти"}')
     assert r["грн"] == 500 and 500 in box.numbers
+    assert 30 in box.numbers   # «за 30 днів» з запитаного періоду last_30d — не вигадана цифра
+
+
+async def test_numeric_args_are_not_facts(session_factory, monkeypatch):
+    box = ToolBox(await make_ctx(session_factory, monkeypatch), 1, NOW)
+    await box.call("spend_summary", '{"period": "last_30d", "category": "Продукти", "limit": 777}')
+    assert 777 not in box.numbers
 
 
 async def test_list_purchases_hides_names(session_factory, monkeypatch):
